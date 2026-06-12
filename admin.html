@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Panel | Zahid Ali Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-body">
+    <header class="site-header">
+      <a class="brand" href="index.html">Welcome to my portfollio</a>
+      <nav aria-label="Admin navigation">
+        <a href="index.html">Website</a>
+        <button class="link-button" id="logoutBtn" type="button">Logout</button>
+      </nav>
+    </header>
+
+    <main class="admin-shell">
+      <p class="status-message" id="statusMessage" aria-live="polite"></p>
+      <section class="login-panel" id="loginPanel">
+        <p class="eyebrow">Private area</p>
+        <h1>Admin Panel</h1>
+        <p>Enter your admin email and password to manage portfolio work.</p>
+        <form id="loginForm">
+          <label>
+            Email
+            <input id="emailInput" type="email" autocomplete="username" required />
+          </label>
+          <label>
+            Password
+            <input id="passwordInput" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="button primary" type="submit">Open Admin</button>
+        </form>
+
+        <details class="reset-box">
+          <summary>Reset password</summary>
+          <form id="resetForm">
+            <label>
+              Admin email
+              <input id="resetEmail" type="email" autocomplete="username" required />
+            </label>
+            <label>
+              New password
+              <input id="newPassword" type="password" minlength="8" autocomplete="new-password" required />
+            </label>
+            <button class="button ghost" type="submit">Save New Password</button>
+          </form>
+        </details>
+      </section>
+
+      <section class="dashboard hidden" id="dashboard">
+        <div class="section-heading split">
+          <div>
+            <p class="eyebrow">Manage work</p>
+            <h1>Add or edit projects</h1>
+          </div>
+          <button class="button small danger" id="resetBtn" type="button">Reset Demo Work</button>
+        </div>
+
+        <form class="project-form" id="projectForm">
+          <input type="hidden" id="projectId" />
+          <label>
+            Project title
+            <input id="title" type="text" placeholder="Mobile App UI Design" required />
+          </label>
+          <label>
+            Category
+            <input id="category" type="text" placeholder="UI/UX Design" required />
+          </label>
+          <label>
+            Description
+            <textarea id="description" rows="4" placeholder="Short detail about this work" required></textarea>
+          </label>
+          <label>
+            Project link
+            <input id="link" type="url" placeholder="https://..." />
+          </label>
+          <label>
+            Image URL or local path
+            <input id="imageUrl" type="text" placeholder="https://... or assets/image.png" />
+          </label>
+          <label>
+            Or upload image
+            <input id="imageFile" type="file" accept="image/*" />
+          </label>
+          <div class="form-actions">
+            <button class="button primary" type="submit">Save Project</button>
+            <button class="button ghost" id="clearBtn" type="button">Clear Form</button>
+          </div>
+          <p class="form-note">Projects save hone ke baad website par direct show ho jayenge.</p>
+        </form>
+
+        <div class="admin-list" id="adminList"></div>
+      </section>
+    </main>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
